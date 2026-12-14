@@ -28,7 +28,7 @@
     "php": ">=8.0",
     "arts/base": "^1.2",
     "arts/get-template-part": "^1.0",
-    "arts/utilities": "^2.5"
+    "arts/utilities": "^3.0"
   },
   "autoload": {
     "classmap": [
