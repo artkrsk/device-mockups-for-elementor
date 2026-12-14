@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2cf74eb9fe4507b7470f7c3052abb8d7",
+    "content-hash": "399e771c64190d628297e28485c4e878",
     "packages": [
         {
             "name": "arts/base",
@@ -108,16 +108,16 @@
         },
         {
             "name": "arts/utilities",
-            "version": "v2.7.1",
+            "version": "v3.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/artkrsk/arts-utilities.git",
-                "reference": "e8d201e7b67df725ac8fe0a7a4e24214112a6a26"
+                "reference": "92efe6be9b27f95e8850a759b8bac0ca3d8f8760"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/artkrsk/arts-utilities/zipball/e8d201e7b67df725ac8fe0a7a4e24214112a6a26",
-                "reference": "e8d201e7b67df725ac8fe0a7a4e24214112a6a26",
+                "url": "https://api.github.com/repos/artkrsk/arts-utilities/zipball/92efe6be9b27f95e8850a759b8bac0ca3d8f8760",
+                "reference": "92efe6be9b27f95e8850a759b8bac0ca3d8f8760",
                 "shasum": ""
             },
             "require": {
@@ -126,7 +126,6 @@
             "require-dev": {
                 "arts/elementor-stubs": "^4.2",
                 "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-                "ergebnis/composer-normalize": "^2.48",
                 "php-stubs/acf-pro-stubs": "^6.5",
                 "php-stubs/woocommerce-stubs": "^10.5",
                 "php-stubs/wp-cli-stubs": "^2.12",
@@ -154,10 +153,10 @@
             "description": "A comprehensive collection of utility methods for WordPress theme and plugin development, with a focus on Elementor integration.",
             "support": {
                 "issues": "https://github.com/artkrsk/arts-utilities/issues",
-                "source": "https://github.com/artkrsk/arts-utilities/tree/v2.7.1"
+                "source": "https://github.com/artkrsk/arts-utilities/tree/v3.0.2"
             },
-            "time": "2026-11-12T15:18:49+00:00",
-            "published-time": "2026-11-12T15:19:32+00:00"
+            "time": "2026-11-28T09:57:06+00:00",
+            "published-time": "2026-11-28T09:58:13+00:00"
         }
     ],
     "packages-dev": [
