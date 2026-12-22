@@ -5,7 +5,7 @@ Tags: elementor, mockup, device mockup, browser mockup, phone mockup
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0
 GitHub Plugin URI: https://github.com/artkrsk/device-mockups-for-elementor/
@@ -79,7 +79,7 @@ In the Elementor editor, look for "Device Mockup" under the "Arts" category.
 
 == Changelog ==
 
-= 1.1.1 =
+= 1.1.1 – December 22, 2026 =
 * fixed: Videos in mockups now load only when they come into view, so pages with many mockups open much faster and use less data.
 * fixed: A mockup video that lost its connection now recovers and plays again instead of staying frozen.
 

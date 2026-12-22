@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 – December 22, 2026
+
+* fixed: Videos in mockups now load only when they come into view, so pages with many mockups open much faster and use less data.
+* fixed: A mockup video that lost its connection now recovers and plays again instead of staying frozen.
+
 ## 1.1.0 – November 25, 2026
 
 * added: A linked mockup can show a label and an icon over its screen when hovered, with style controls for the background, colors and label typography.
