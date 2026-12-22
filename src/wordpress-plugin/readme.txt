@@ -79,6 +79,10 @@ In the Elementor editor, look for "Device Mockup" under the "Arts" category.
 
 == Changelog ==
 
+= 1.1.1 =
+* fixed: Videos in mockups now load only when they come into view, so pages with many mockups open much faster and use less data.
+* fixed: A mockup video that lost its connection now recovers and plays again instead of staying frozen.
+
 = 1.1.0 – November 25, 2026 =
 * added: A linked mockup can show a label and an icon over its screen when hovered, with style controls for the background, colors and label typography.
 * added: Themes and other plugins can render a mockup from PHP with arts_device_mockups_render() or get its markup with arts_device_mockups_get().
