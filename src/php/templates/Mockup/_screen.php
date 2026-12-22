@@ -57,14 +57,15 @@ if ( $hosted_id > 0 && get_post_mime_type( $hosted_id ) ) {
 		$poster_url = $poster_id > 0 ? (string) wp_get_attachment_image_url( $poster_id, $media_size ) : '';
 		// The LCP hero (media_fetchpriority=high) can't put fetchpriority on <video> — that attribute is
 		// image/link/script-only — so preload the poster image instead (deduped against poster="") and let
-		// the video fetch metadata early. Below-fold videos keep the default deferred load.
+		// the video fetch metadata early and start on its own. Below-fold videos keep the default deferred
+		// load and are started by the script once in view: the autoplay attribute overrides preload="none".
 		$is_lcp        = 'high' === $media_fetchpriority;
 		$video_preload = $is_lcp ? 'metadata' : 'none';
 		?>
 		<?php if ( $is_lcp && '' !== $poster_url ) : ?>
 			<link rel="preload" as="image" href="<?php echo esc_url( $poster_url ); ?>" fetchpriority="high">
 		<?php endif; ?>
-		<video class="arts-device-mockup__media"<?php echo $poster_url ? ' poster="' . esc_url( $poster_url ) . '"' : ''; ?> autoplay muted loop playsinline preload="<?php echo esc_attr( $video_preload ); ?>">
+		<video class="arts-device-mockup__media"<?php echo $poster_url ? ' poster="' . esc_url( $poster_url ) . '"' : ''; ?><?php echo $is_lcp ? ' autoplay' : ''; ?> muted loop playsinline preload="<?php echo esc_attr( $video_preload ); ?>">
 			<source src="<?php echo esc_url( $hosted_url ); ?>" type="<?php echo esc_attr( $hosted_mime ); ?>">
 		</video>
 	<?php elseif ( in_array( $video_type, array( 'youtube', 'vimeo' ), true ) && $poster_id > 0 ) : ?>
