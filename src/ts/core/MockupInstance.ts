@@ -70,6 +70,10 @@ export class MockupInstance {
       const videoEl = this.root.querySelector<HTMLVideoElement>(SELECTORS.VIDEO)
       if (videoEl) {
         this.player = new HostedPlayer(videoEl)
+        // The editor has no visibility observer, so nothing else would start a re-rendered video.
+        if (this.editMode) {
+          this.player.play()
+        }
       }
     } else if (videoType === 'youtube') {
       if (this.screen instanceof HTMLElement) {
@@ -130,6 +134,9 @@ export class MockupInstance {
       this.root,
       () => {
         this.inView = true
+        if (this.playOnHover) {
+          this.player?.preload?.()
+        }
         if (trackGallery) {
           this.startGallery()
         }
