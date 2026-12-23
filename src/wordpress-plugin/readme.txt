@@ -20,12 +20,13 @@ Show your work inside a device. This plugin adds a Device Mockup widget to Eleme
 
 The frames are drawn entirely in CSS. There are no mockup images to load and no external requests — frames stay sharp at any size, and every part of the device can take your own colors.
 
-**Five device frames**
+**Six device frames**
 
 * **Browser** — a desktop browser window with traffic dots and a URL bar. Show your caption inside the URL bar or below the frame, with an optional link arrow.
 * **Laptop** — a notebook frame with lid, camera, and base.
 * **Tablet** — portrait or landscape orientation.
 * **Phone** — a portrait phone frame with a pill cutout.
+* **Phone (detailed)** — a phone with a metal edge, side buttons, and a soft shadow. Turn on the status bar for the time, signal, and battery.
 * **Bare** — just the screen, with an adjustable corner radius.
 
 **Any screen content**
@@ -38,7 +39,7 @@ The frames are drawn entirely in CSS. There are no mockup images to load and no 
 
 * Play video on hover only, or while the mockup is visible in the viewport.
 * Scroll a tall screenshot inside the frame on hover.
-* Per-device colors: body, screen, border, chrome, camera, traffic dots, URL bar.
+* Per-device colors: body, screen, border, chrome, camera, shadow, traffic dots, URL bar.
 * Aspect ratio (3:2, 4:3, 16:9, 1:1, 2:3, 9:16), object fit and position — responsive per breakpoint.
 * Captions and descriptions pulled from the image's alt text, title, caption, or description — or custom text.
 * Dynamic tags on media, link, and text fields. WPML-ready (caption, description, and URL bar text are translatable).
@@ -76,6 +77,7 @@ In the Elementor editor, look for "Device Mockup" under the "Arts" category.
 3. Tablet in landscape with a uniform hairline bezel. One control flips it to portrait.
 4. Phone: a portrait frame with a pill cutout.
 5. The Device Mockup widget under the "Arts" category in the Elementor panel.
+6. Phone (detailed): a metal edge, side buttons, and an optional status bar.
 
 == Changelog ==
 

@@ -15,8 +15,10 @@ $link_url    = Utilities::get_string_value( $link['url'] ?? '' );
 $link_label  = Utilities::get_string_value( $link['aria_label'] ?? '' );
 $caption     = Utilities::get_string_value( $args['caption'] ?? '' );
 $description = Utilities::get_string_value( $args['description'] ?? '' );
-$has_link    = '' !== $link_url;
-$has_gallery = ! empty( $gallery_ids );
+// PhoneDetailed.php renders this same markup under its own modifier class.
+$figure_class = Utilities::get_string_value( $args['figure_class'] ?? 'arts-device-mockup_phone' );
+$has_link     = '' !== $link_url;
+$has_gallery  = ! empty( $gallery_ids );
 
 // Graceful underflow: a dynamic tag bound to a non-existent repeater row resolves to empty —
 // render nothing rather than an empty frame.
@@ -83,7 +85,7 @@ if ( $has_link ) {
 	<?php echo $link_custom_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pairs pre-escaped via esc_attr() ?>
 >
 <?php endif; ?>
-<figure class="arts-device-mockup arts-device-mockup_phone" <?php echo $figure_data_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- values pre-escaped via esc_attr() ?>>
+<figure class="arts-device-mockup <?php echo esc_attr( $figure_class ); ?>" <?php echo $figure_data_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- values pre-escaped via esc_attr() ?>>
 	<div class="arts-device-mockup__frame">
 		<?php arts_get_template_part( 'Mockup/_screen', $args, ARTS_DEVICE_MOCKUPS_TEMPLATES_DIR, 'device-mockups' ); ?>
 	</div>

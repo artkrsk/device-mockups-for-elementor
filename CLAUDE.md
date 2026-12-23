@@ -100,7 +100,7 @@ real source. Route via the Task/Agent tool:
 ## Frozen identifiers (public surface — changing any of these breaks saved pages)
 
 - Widget name `arts-device-mockup` · editor category `arts-widgets` · skin ids `bare`,
-  `laptop`, `tablet`, `browser`, `phone`. The skin list is repeated in the TS
+  `laptop`, `tablet`, `browser`, `phone`, `phone_detailed`. The skin list is repeated in the TS
   (`core/constants/MOCKUP_SKINS.ts`, one handler attach per skin) — change both together.
 - One CSS + one JS handle, both `arts-device-mockups`, declared via the widget's
   `get_style_depends()` / `get_script_depends()`.
