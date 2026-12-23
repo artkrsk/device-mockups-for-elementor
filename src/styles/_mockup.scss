@@ -266,6 +266,89 @@
 
 }
 
+// ── Phone (detailed) ──────────────────────────────────────────────────────────
+// Same markup as the phone (PhoneDetailed.php only swaps the modifier class), drawn closer to a real
+// device: metal edge, side buttons, black camera cutout, shadow. Still brand-neutral.
+:where(.arts-device-mockup_phone-detailed) {
+  --arts-device-mockup-body-color: #050506;
+  --arts-device-mockup-chrome-color: #242428;
+  --arts-device-mockup-camera-color: #000;
+  --arts-device-mockup-shadow-color: rgb(20 20 24 / 26%);
+  --arts-device-mockup-status-bar-color: #fff;
+
+}
+
+// Its own stacking context, so the side buttons (z-index -1) stay in front of the page's background.
+.arts-device-mockup_phone-detailed {
+  isolation: isolate;
+
+}
+
+.arts-device-mockup_phone-detailed .arts-device-mockup__frame {
+  position: relative;
+  width: 100%;
+  padding: 3.1cqw;
+  background: var(--arts-device-mockup-body-color);
+  border-radius: 15.6cqw;
+  box-shadow:
+    inset 0 0 0 max(0.5px, 0.2cqw) var(--arts-device-mockup-border-color),
+    inset 0 0 0 0.95cqw var(--arts-device-mockup-chrome-color),
+    0 0.8cqw 2cqw -0.6cqw var(--arts-device-mockup-shadow-color),
+    0 5cqw 9cqw -3cqw var(--arts-device-mockup-shadow-color);
+
+}
+
+// Side buttons: four bars on one layer behind the frame. Only their outer edge shows.
+.arts-device-mockup_phone-detailed .arts-device-mockup__frame::before {
+  --_button: linear-gradient(var(--arts-device-mockup-chrome-color), var(--arts-device-mockup-chrome-color));
+
+  content: '';
+  position: absolute;
+  inset: 0 -0.5cqw;
+  background:
+    var(--_button) 0 43.5cqw / 2cqw 7.7cqw,
+    var(--_button) 0 58.4cqw / 2cqw 14.9cqw,
+    var(--_button) 0 76.6cqw / 2cqw 14.9cqw,
+    var(--_button) 100% 63.7cqw / 2cqw 22.9cqw;
+  background-repeat: no-repeat;
+  z-index: -1;
+
+}
+
+.arts-device-mockup_phone-detailed .arts-device-mockup__screen {
+  aspect-ratio: 9 / 19.5;
+  border-radius: 12.5cqw;
+
+}
+
+.arts-device-mockup_phone-detailed .arts-device-mockup__frame::after {
+  content: '';
+  position: absolute;
+  top: 5.8cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 19.7cqw;
+  height: 6.2cqw;
+  border-radius: 999px;
+  background: var(--arts-device-mockup-camera-color);
+  z-index: 2;
+
+}
+
+// Status bar: one mask, so a single colour paints the time, the signal and the battery. The mask is
+// drawn for a 390px wide screen.
+.arts-device-mockup_has-status-bar .arts-device-mockup__screen::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 390 / 56;
+  background: var(--arts-device-mockup-status-bar-color);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 56'%3E%3Cpath d='M49 18.8Q49.9 18.8 50.7 19.1Q51.5 19.4 52.2 20.1Q52.8 20.8 53.2 21.9Q53.6 23 53.6 24.6Q53.6 26.2 53.3 27.4Q53 28.6 52.3 29.4Q51.7 30.3 50.9 30.7Q50 31.2 48.9 31.2Q47.8 31.2 46.9 30.7Q46 30.3 45.5 29.5Q44.9 28.7 44.8 27.7H47Q47.1 28.4 47.6 28.9Q48.1 29.3 48.9 29.3Q50.2 29.3 50.8 28.2Q51.5 27.1 51.5 25.2H51.4Q51.1 25.7 50.7 26.1Q50.2 26.4 49.6 26.6Q49.1 26.8 48.4 26.8Q47.4 26.8 46.5 26.3Q45.7 25.8 45.2 25Q44.7 24.1 44.7 22.9Q44.7 21.8 45.2 20.8Q45.8 19.9 46.8 19.4Q47.7 18.8 49 18.8ZM49 20.6Q48.4 20.6 47.9 20.9Q47.4 21.2 47.1 21.7Q46.8 22.3 46.8 22.9Q46.8 23.5 47.1 24.1Q47.4 24.6 47.9 24.9Q48.4 25.2 49 25.2Q49.5 25.2 49.9 25Q50.3 24.8 50.6 24.5Q50.9 24.2 51.1 23.8Q51.3 23.3 51.3 22.9Q51.3 22.3 51 21.7Q50.7 21.2 50.2 20.9Q49.7 20.6 49 20.6ZM56.9 30.1Q56.4 30.1 56 29.8Q55.6 29.4 55.6 28.8Q55.6 28.3 56 27.9Q56.4 27.6 56.9 27.6Q57.4 27.6 57.8 27.9Q58.2 28.3 58.2 28.8Q58.2 29.2 58 29.5Q57.8 29.8 57.5 30Q57.2 30.1 56.9 30.1ZM56.9 23.7Q56.4 23.7 56 23.3Q55.6 23 55.6 22.4Q55.6 21.9 56 21.5Q56.4 21.1 56.9 21.1Q57.4 21.1 57.8 21.5Q58.2 21.9 58.2 22.4Q58.2 22.8 58 23.1Q57.8 23.4 57.5 23.5Q57.2 23.7 56.9 23.7ZM60.1 28.8V27L65.2 19H66.7V21.5H65.8L62.4 26.9V27H69.5V28.8ZM65.9 31V28.2L65.9 27.5V19H67.9V31ZM76.2 19V31H74V21.1H74L71.2 22.9V20.9L74.1 19Z'/%3E%3Cpath d='M289 27a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1zM293.7 24.7a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1V29a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1zM298.4 22a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1zM303.1 19a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z'/%3E%3Crect x='315.5' y='18.5' width='23' height='11' rx='3.5' fill='none' stroke='%23000' stroke-opacity='.4'/%3E%3Crect x='317' y='20' width='20' height='8' rx='2.2'/%3E%3Cpath d='M340 22v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2' fill-opacity='.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 2;
+
+}
+
 // ── Browser (macOS · hairline) ──────────────────────────────────────────────────
 // Unlike the laptop/tablet (physical devices whose bezels scale with
 // the device), the browser chrome is software UI — a real address bar is a roughly-constant height

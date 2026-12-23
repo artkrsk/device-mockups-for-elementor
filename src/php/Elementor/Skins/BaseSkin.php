@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use ArtsDeviceMockups\Arts\Utilities\Utilities;
 
 /**
- * Abstract base for all five MockupWidget skins. Provides the build_args() helper
+ * Abstract base for all MockupWidget skins. Provides the build_args() helper
  * that maps the flat settings array to the $args contract expected by template partials.
  */
 abstract class BaseSkin extends \Elementor\Skin_Base {
@@ -18,7 +18,7 @@ abstract class BaseSkin extends \Elementor\Skin_Base {
 	 * Build the $args array passed to arts_get_template_part(). The partial is a pure
 	 * function of $args — zero Elementor dependency inside the template.
 	 *
-	 * Skin-specific values (orientation, caption_position, browser_url_text) are read
+	 * Skin-specific values (orientation, caption_position, browser_url_text, status_bar) are read
 	 * via get_instance_value() which resolves the skin-prefix automatically.
 	 *
 	 * @param mixed $settings From get_settings_for_display() (mixed → narrowed here, not at call sites).
@@ -63,6 +63,7 @@ abstract class BaseSkin extends \Elementor\Skin_Base {
 			'orientation'         => Utilities::get_string_value( $this->get_instance_value( 'orientation' ) ? $this->get_instance_value( 'orientation' ) : 'landscape' ),
 			'caption_position'    => Utilities::get_string_value( $this->get_instance_value( 'caption_position' ) ? $this->get_instance_value( 'caption_position' ) : 'url_bar' ),
 			'browser_url_text'    => Utilities::get_string_value( $this->get_instance_value( 'url_text' ) ),
+			'status_bar'          => 'yes' === Utilities::get_string_value( $this->get_instance_value( 'status_bar' ) ),
 			'show_arrow'          => 'yes' === Utilities::get_string_value( $settings['show_arrow'] ?? '' ),
 			'overlay_label'       => $has_link ? Utilities::get_string_value( $settings['overlay_label'] ?? '' ) : '',
 			'overlay_icon'        => $has_link ? $this->get_overlay_icon_html( $settings ) : '',

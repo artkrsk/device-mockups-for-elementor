@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Print a mockup.
  *
- * @param string               $skin Partial name: Bare, Laptop, Tablet, Browser or Phone.
+ * @param string               $skin Partial name: Bare, Laptop, Tablet, Browser, Phone or PhoneDetailed.
  * @param array<string, mixed> $args The partial's $args contract.
  * @return void
  */
@@ -26,7 +26,7 @@ function arts_device_mockups_render( string $skin, array $args ): void {
 /**
  * Return the markup arts_device_mockups_render() would print.
  *
- * @param string               $skin Partial name: Bare, Laptop, Tablet, Browser or Phone.
+ * @param string               $skin Partial name: Bare, Laptop, Tablet, Browser, Phone or PhoneDetailed.
  * @param array<string, mixed> $args The partial's $args contract.
  * @return string
  */
