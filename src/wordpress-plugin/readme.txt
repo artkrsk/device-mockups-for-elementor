@@ -81,6 +81,9 @@ In the Elementor editor, look for "Device Mockup" under the "Arts" category.
 
 == Changelog ==
 
+= 1.2.0 =
+* added: A sixth frame, "Phone (detailed)", with a metal edge, side buttons, a camera cutout, a soft shadow and an optional status bar, each with its own color control.
+
 = 1.1.1 – December 22, 2026 =
 * fixed: Videos in mockups now load only when they come into view, so pages with many mockups open much faster and use less data.
 * fixed: A mockup video that lost its connection now recovers and plays again instead of staying frozen.
