@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 – December 23, 2026
+
+* added: A sixth frame, "Phone (detailed)", with a metal edge, side buttons, a camera cutout, a soft shadow and an optional status bar, each with its own color control.
+
 ## 1.1.1 – December 22, 2026
 
 * fixed: Videos in mockups now load only when they come into view, so pages with many mockups open much faster and use less data.
