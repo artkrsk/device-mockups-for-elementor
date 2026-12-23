@@ -5,7 +5,7 @@ Tags: elementor, mockup, device mockup, browser mockup, phone mockup
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0
 GitHub Plugin URI: https://github.com/artkrsk/device-mockups-for-elementor/
@@ -80,6 +80,9 @@ In the Elementor editor, look for "Device Mockup" under the "Arts" category.
 6. Phone (detailed): a metal edge, side buttons, and an optional status bar.
 
 == Changelog ==
+
+= 1.2.0 – December 23, 2026 =
+* added: A sixth frame, "Phone (detailed)", with a metal edge, side buttons, a camera cutout, a soft shadow and an optional status bar, each with its own color control.
 
 = 1.1.1 – December 22, 2026 =
 * fixed: Videos in mockups now load only when they come into view, so pages with many mockups open much faster and use less data.
