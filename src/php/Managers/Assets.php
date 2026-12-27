@@ -44,6 +44,22 @@ class Assets extends Manager {
 		);
 	}
 
+	/**
+	 * Enqueue the editor script. Hooked to `elementor/editor/before_enqueue_scripts`: it waits for
+	 * `elementor/init`, so it has to be listening before the editor starts.
+	 *
+	 * @return void
+	 */
+	public function enqueue_editor() {
+		wp_enqueue_script(
+			'arts-device-mockups-editor',
+			$this->asset_url( 'libraries/device-mockups-for-elementor/editor.js' ),
+			array(),
+			$this->asset_version( 'libraries/device-mockups-for-elementor/editor.js' ),
+			true
+		);
+	}
+
 	/** Build the public URL for a path relative to the plugin's src/php dir. */
 	private function asset_url( string $relative ): string {
 		return untrailingslashit( $this->plugin_dir_url ) . '/' . $relative;

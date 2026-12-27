@@ -58,6 +58,9 @@ final class Plugin extends Base\Plugin {
 		add_action( 'wp_enqueue_scripts', array( $this->managers->assets, 'register' ) );
 		add_action( 'elementor/frontend/before_enqueue_scripts', array( $this->managers->assets, 'register' ) );
 
+		add_action( 'elementor/editor/before_enqueue_scripts', array( $this->managers->assets, 'enqueue_editor' ) );
+
+		add_action( 'elementor/controls/register', array( $this->managers->elementor, 'register_controls' ) );
 		add_action( 'elementor/elements/categories_registered', array( $this->managers->elementor, 'register_category' ) );
 		add_action( 'elementor/widgets/register', array( $this->managers->elementor, 'register_widget' ) );
 
