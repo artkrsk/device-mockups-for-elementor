@@ -12,6 +12,7 @@ use Arts\DeviceMockups\Elementor\Skins\Skin_Tablet;
 use Arts\DeviceMockups\Elementor\Skins\Skin_Browser;
 use Arts\DeviceMockups\Elementor\Skins\Skin_Phone;
 use Arts\DeviceMockups\Elementor\Skins\Skin_Phone_Detailed;
+use ArtsDeviceMockups\Arts\Utilities\Utilities;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
@@ -91,6 +92,16 @@ class MockupWidget extends \Elementor\Widget_Base {
 	 */
 	public function has_widget_inner_wrapper(): bool {
 		return ! \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_optimized_markup' );
+	}
+
+	/**
+	 * The outer element has "widget" in its class too, and Safari's Reader keeps such a block only when the
+	 * class also holds a word like "content".
+	 *
+	 * @return string
+	 */
+	protected function get_html_wrapper_class(): string {
+		return Utilities::get_string_value( parent::get_html_wrapper_class() ) . ' arts-device-mockup-content';
 	}
 
 	/**
