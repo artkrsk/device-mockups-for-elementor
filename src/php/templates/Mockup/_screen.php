@@ -42,13 +42,14 @@ if ( '' !== $media_fetchpriority ) {
 	$media_attrs['fetchpriority'] = $media_fetchpriority;
 }
 
+// Safari's Reader drops small pictures, several in a row, and pictures among links. It keeps one inside a
+// <figure> when this attribute holds its address, and then shows that address.
+$media_id = in_array( $video_type, array( 'youtube', 'vimeo' ), true ) && $poster_id > 0 ? $poster_id : $image_id;
+
+$media_attrs['data-hi-res-src'] = (string) wp_get_attachment_image_url( $media_id, $media_size );
+
 if ( $hosted_id > 0 && '' === $hosted_url ) {
 	$hosted_url = (string) wp_get_attachment_url( $hosted_id );
-}
-
-$hosted_mime = 'video/mp4';
-if ( $hosted_id > 0 && get_post_mime_type( $hosted_id ) ) {
-	$hosted_mime = get_post_mime_type( $hosted_id );
 }
 ?>
 <div class="arts-device-mockup__screen">
@@ -61,13 +62,14 @@ if ( $hosted_id > 0 && get_post_mime_type( $hosted_id ) ) {
 		// load and are started by the script once in view: the autoplay attribute overrides preload="none".
 		$is_lcp        = 'high' === $media_fetchpriority;
 		$video_preload = $is_lcp ? 'metadata' : 'none';
+		// The address sits on the <video> itself: Safari's Reader drops a video that has it on a <source>.
+		// The empty <source> is for Reader too: its data-srcset keeps the video, and browsers ignore a
+		// <source> when the <video> has a src.
 		?>
 		<?php if ( $is_lcp && '' !== $poster_url ) : ?>
 			<link rel="preload" as="image" href="<?php echo esc_url( $poster_url ); ?>" fetchpriority="high">
 		<?php endif; ?>
-		<video class="arts-device-mockup__media"<?php echo $poster_url ? ' poster="' . esc_url( $poster_url ) . '"' : ''; ?><?php echo $is_lcp ? ' autoplay' : ''; ?> muted loop playsinline preload="<?php echo esc_attr( $video_preload ); ?>">
-			<source src="<?php echo esc_url( $hosted_url ); ?>" type="<?php echo esc_attr( $hosted_mime ); ?>">
-		</video>
+		<video class="arts-device-mockup__media" src="<?php echo esc_url( $hosted_url ); ?>"<?php echo $poster_url ? ' poster="' . esc_url( $poster_url ) . '"' : ''; ?><?php echo $is_lcp ? ' autoplay' : ''; ?> muted loop playsinline preload="<?php echo esc_attr( $video_preload ); ?>"><source data-srcset=""></video>
 	<?php elseif ( in_array( $video_type, array( 'youtube', 'vimeo' ), true ) && $poster_id > 0 ) : ?>
 		<?php
 		// External video: the JS handler layers the player over the poster, which stays as the server-rendered
@@ -89,6 +91,7 @@ if ( $hosted_id > 0 && get_post_mime_type( $hosted_id ) ) {
 				'loading'                               => 'lazy',
 				'fetchpriority'                         => 'low',
 				'aria-hidden'                           => 'true',
+				'data-hi-res-src'                       => (string) wp_get_attachment_image_url( Utilities::get_int_value( $gallery_id ), $media_size ),
 				'data-arts-device-mockup-gallery-index' => (int) $index,
 			)
 		);
