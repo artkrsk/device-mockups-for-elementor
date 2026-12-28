@@ -69,7 +69,7 @@ partial emits `data-arts-device-mockup*` markup, the TS initializes whatever car
   workflow.
 - `src/php/` — `Plugin.php` hooks the `Managers/` (Elementor registration, asset handles) and registers the Elementor cache clear (arts/base `CacheClear::on_version()`); `Base/`
   is a thin layer over the prefixed `arts/base`; `Compat/WPML.php`.
-- `src/php/Elementor/` — `MockupWidget` (controls, skin registration), `Controls/` and `Skins/` (one per device;
+- `src/php/Elementor/` — `MockupWidget` (controls, skin registration) and `Skins/` (one per device;
   `BaseSkin` maps settings to the partial's `$args`).
 - `src/php/templates/Mockup/` — one partial per skin plus shared `_screen.php`; themes override
   via `{theme}/device-mockups/`.
@@ -103,12 +103,9 @@ real source. Route via the Task/Agent tool:
   `laptop`, `tablet`, `browser`, `phone`, `phone_detailed`. The skin list is repeated in the TS
   (`core/constants/MOCKUP_SKINS.ts`, one handler attach per skin) — change both together.
 - One CSS + one JS handle, both `arts-device-mockups`, declared via the widget's
-  `get_style_depends()` / `get_script_depends()`. The editor alone also gets
-  `arts-device-mockups-editor` (`src/ts/editor.ts`), the view of the custom ratio control.
-- Aspect ratio: control ids `aspect_ratio` / `aspect_ratio_custom`, the option value `custom`, and
-  the control type `arts_device_mockups_aspect_ratio` (repeated in `editor.ts`). What counts as a
-  ratio is decided twice, in PHP (`Controls/AspectRatio.php`) and TS (`toCssRatio.ts`) — change
-  both together.
+  `get_style_depends()` / `get_script_depends()`.
+- Aspect ratio: `aspect_ratio` holds a listed ratio or `custom`; with `custom` the ratio is the text
+  of `aspect_ratio_custom` (`1920/654`, `1.6`), printed into the CSS as typed. Both are per device.
 - PHP ↔ JS contract is data attributes only, never settings: the partials emit
   `data-arts-device-mockup*` and the frontend TS reads nothing else.
 - `window.artsDeviceMockups` is the manager surface AJAX consumers call.

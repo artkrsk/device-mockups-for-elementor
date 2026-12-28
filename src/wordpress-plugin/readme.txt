@@ -82,7 +82,7 @@ In the Elementor editor, look for "Device Mockup" under the "Arts" category.
 == Changelog ==
 
 = 1.3.0 =
-* added: The aspect ratio of a mockup can be 16:10 or any ratio you type in, on each device. Pages saved with a ratio that was not in the list keep their look, and the editor now shows that ratio.
+* added: The aspect ratio of a mockup can be 16:10 or any ratio you type in, on each device.
 
 = 1.2.0 – December 23, 2026 =
 * added: A sixth frame, "Phone (detailed)", with a metal edge, side buttons, a camera cutout, a soft shadow and an optional status bar, each with its own color control.

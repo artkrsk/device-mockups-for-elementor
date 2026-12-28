@@ -7,12 +7,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Arts\DeviceMockups\Base\Manager;
-use Arts\DeviceMockups\Elementor\Controls\AspectRatio;
 use Arts\DeviceMockups\Elementor\MockupWidget;
 
 /**
  * Registers the mockup Elementor surfaces: the Device Mockup widget (which carries
- * the skins), its aspect ratio control and the shared `arts-widgets` category.
+ * the skins) and the shared `arts-widgets` category.
  */
 class Elementor extends Manager {
 
@@ -32,20 +31,6 @@ class Elementor extends Manager {
 			'arts-widgets',
 			array( 'title' => esc_html__( 'Arts', 'device-mockups-for-elementor' ) )
 		);
-	}
-
-	/**
-	 * Register the control type of the widget's custom ratio. Hooked to `elementor/controls/register`.
-	 *
-	 * @param mixed $controls_manager
-	 * @return void
-	 */
-	public function register_controls( $controls_manager ) {
-		if ( ! $controls_manager instanceof \Elementor\Controls_Manager ) {
-			return;
-		}
-
-		$controls_manager->register( new AspectRatio() );
 	}
 
 	/**

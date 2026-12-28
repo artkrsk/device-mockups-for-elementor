@@ -6,7 +6,7 @@ export default {
   defineKey: '__ARTS_DEVICE_MOCKUPS_VERSION__',
   esbuildTarget: 'es2018',
   entry: { ts: './src/ts/index.ts', sass: './src/styles/index.scss' },
-  bundles: [{ name: 'editor', entry: './src/ts/editor.ts' }],
+  bundles: [],
   bannerLines: [],
   zip: { budgetMb: 0.5 },
   paths: { php: './src/php', plugin: './src/wordpress-plugin', dist: './dist' },

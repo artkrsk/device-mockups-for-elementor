@@ -4,7 +4,6 @@
   // compiles it on its own (see project.config.js).
   "entry": [
     "src/ts/index.ts",
-    "src/ts/editor.ts",
     "project.config.js",
     "dev/sync-fixtures.js",
     "src/styles/index.scss"

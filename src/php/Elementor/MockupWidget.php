@@ -6,7 +6,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use Arts\DeviceMockups\Elementor\Controls\AspectRatio;
 use Arts\DeviceMockups\Elementor\Skins\Skin_Bare;
 use Arts\DeviceMockups\Elementor\Skins\Skin_Laptop;
 use Arts\DeviceMockups\Elementor\Skins\Skin_Tablet;
@@ -82,25 +81,6 @@ class MockupWidget extends \Elementor\Widget_Base {
 	 */
 	public function get_script_depends(): array {
 		return array( 'arts-device-mockups' );
-	}
-
-	/**
-	 * Elementor builds a widget from its saved data both to render it and to fill the editor, so a
-	 * value converted here is the same in both.
-	 *
-	 * @param array<string, mixed> $data
-	 * @return void
-	 */
-	protected function init( $data ) {
-		// Before 3.8 Elementor checks a control's condition against the desktop value only, so a ratio
-		// moved to the custom field of a tablet or a phone would print nothing. It stays as stored there.
-		$has_device_conditions = version_compare( ELEMENTOR_VERSION, '3.8.0', '>=' );
-
-		if ( $has_device_conditions && isset( $data['settings'] ) && is_array( $data['settings'] ) ) {
-			$data['settings'] = $this->move_unlisted_aspect_ratios( $data['settings'] );
-		}
-
-		parent::init( $data );
 	}
 
 	/**
@@ -496,7 +476,19 @@ class MockupWidget extends \Elementor\Widget_Base {
 				'label'                => esc_html__( 'Aspect ratio', 'device-mockups-for-elementor' ),
 				'type'                 => Controls_Manager::SELECT,
 				'description'          => esc_html__( 'Override the screen aspect ratio. Leave on Default to keep each skin\'s natural ratio (and the Tablet orientation).', 'device-mockups-for-elementor' ),
-				'options'              => $this->get_aspect_ratio_options(),
+				'options'              => array(
+					// Empty default emits NO aspect-ratio, so the per-skin CSS (incl. tablet portrait 2:3)
+					// is what applies; a non-empty pick overrides it.
+					''       => esc_html__( 'Default (per skin)', 'device-mockups-for-elementor' ),
+					'3/2'    => '3:2',
+					'4/3'    => '4:3',
+					'16/9'   => '16:9',
+					'16/10'  => '16:10',
+					'1/1'    => '1:1',
+					'2/3'    => '2:3',
+					'9/16'   => '9:16',
+					'custom' => esc_html__( 'Custom', 'device-mockups-for-elementor' ),
+				),
 				'default'              => '',
 				'selectors'            => array(
 					'{{WRAPPER}} .arts-device-mockup__screen' => 'aspect-ratio: {{VALUE}};',
@@ -510,8 +502,10 @@ class MockupWidget extends \Elementor\Widget_Base {
 			'aspect_ratio_custom',
 			array(
 				'label'       => esc_html__( 'Custom ratio', 'device-mockups-for-elementor' ),
-				'type'        => AspectRatio::TYPE,
-				'description' => esc_html__( 'Width and height, such as 1920/654 or 16:10, or one number, such as 1.6.', 'device-mockups-for-elementor' ),
+				'type'        => Controls_Manager::TEXT,
+				'description' => esc_html__( 'Width and height, such as 1920/654, or one number, such as 1.6.', 'device-mockups-for-elementor' ),
+				'placeholder' => '16/10',
+				'ai'          => array( 'active' => false ),
 				'selectors'   => array(
 					'{{WRAPPER}} .arts-device-mockup__screen' => 'aspect-ratio: {{VALUE}};',
 				),
@@ -928,51 +922,6 @@ class MockupWidget extends \Elementor\Widget_Base {
 		);
 
 		$this->end_controls_section();
-	}
-
-	/**
-	 * @return array<string, string>
-	 */
-	private function get_aspect_ratio_options(): array {
-		return array(
-			// Empty default emits NO aspect-ratio, so the per-skin CSS (incl. tablet portrait 2:3)
-			// is what applies; a non-empty pick overrides it.
-			''       => esc_html__( 'Default (per skin)', 'device-mockups-for-elementor' ),
-			'3/2'    => '3:2',
-			'4/3'    => '4:3',
-			'16/9'   => '16:9',
-			'16/10'  => '16:10',
-			'1/1'    => '1:1',
-			'2/3'    => '2:3',
-			'9/16'   => '9:16',
-			'custom' => esc_html__( 'Custom', 'device-mockups-for-elementor' ),
-		);
-	}
-
-	/**
-	 * Before the Custom choice existed, a script could store any ratio in `aspect_ratio` (and its
-	 * per-device twins such as `aspect_ratio_tablet`). Hand such a value to the custom field.
-	 *
-	 * @param array<int|string, mixed> $settings
-	 * @return array<int|string, mixed>
-	 */
-	private function move_unlisted_aspect_ratios( array $settings ): array {
-		$options = $this->get_aspect_ratio_options();
-
-		foreach ( $settings as $key => $value ) {
-			if ( ! preg_match( '/^aspect_ratio(?!_custom)(_[a-z_]+)?$/', (string) $key, $matches ) ) {
-				continue;
-			}
-
-			if ( ! is_scalar( $value ) || isset( $options[ (string) $value ] ) ) {
-				continue;
-			}
-
-			$settings[ $key ] = 'custom';
-			$settings[ 'aspect_ratio_custom' . ( $matches[1] ?? '' ) ] = (string) $value;
-		}
-
-		return $settings;
 	}
 
 	/**
