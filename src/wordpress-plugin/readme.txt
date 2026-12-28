@@ -40,7 +40,7 @@ The frames are drawn entirely in CSS. There are no mockup images to load and no 
 * Play video on hover only, or while the mockup is visible in the viewport.
 * Scroll a tall screenshot inside the frame on hover.
 * Per-device colors: body, screen, border, chrome, camera, shadow, traffic dots, URL bar.
-* Aspect ratio (3:2, 4:3, 16:9, 1:1, 2:3, 9:16), object fit and position — responsive per breakpoint.
+* Aspect ratio (3:2, 4:3, 16:9, 16:10, 1:1, 2:3, 9:16, or your own), object fit and position — responsive per breakpoint.
 * Captions and descriptions pulled from the image's alt text, title, caption, or description — or custom text.
 * Dynamic tags on media, link, and text fields. WPML-ready (caption, description, and URL bar text are translatable).
 
@@ -80,6 +80,9 @@ In the Elementor editor, look for "Device Mockup" under the "Arts" category.
 6. Phone (detailed): a metal edge, side buttons, and an optional status bar.
 
 == Changelog ==
+
+= 1.3.0 =
+* added: The aspect ratio of a mockup can be 16:10 or any ratio you type in, on each device.
 
 = 1.2.0 – December 23, 2026 =
 * added: A sixth frame, "Phone (detailed)", with a metal edge, side buttons, a camera cutout, a soft shadow and an optional status bar, each with its own color control.

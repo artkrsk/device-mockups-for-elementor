@@ -473,24 +473,43 @@ class MockupWidget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'aspect_ratio',
 			array(
-				'label'       => esc_html__( 'Aspect ratio', 'device-mockups-for-elementor' ),
-				'type'        => Controls_Manager::SELECT,
-				'description' => esc_html__( 'Override the screen aspect ratio. Leave on Default to keep each skin\'s natural ratio (and the Tablet orientation).', 'device-mockups-for-elementor' ),
-				'options'     => array(
+				'label'                => esc_html__( 'Aspect ratio', 'device-mockups-for-elementor' ),
+				'type'                 => Controls_Manager::SELECT,
+				'description'          => esc_html__( 'Override the screen aspect ratio. Leave on Default to keep each skin\'s natural ratio (and the Tablet orientation).', 'device-mockups-for-elementor' ),
+				'options'              => array(
 					// Empty default emits NO aspect-ratio, so the per-skin CSS (incl. tablet portrait 2:3)
 					// is what applies; a non-empty pick overrides it.
-					''     => esc_html__( 'Default (per skin)', 'device-mockups-for-elementor' ),
-					'3/2'  => '3:2',
-					'4/3'  => '4:3',
-					'16/9' => '16:9',
-					'1/1'  => '1:1',
-					'2/3'  => '2:3',
-					'9/16' => '9:16',
+					''       => esc_html__( 'Default (per skin)', 'device-mockups-for-elementor' ),
+					'3/2'    => '3:2',
+					'4/3'    => '4:3',
+					'16/9'   => '16:9',
+					'16/10'  => '16:10',
+					'1/1'    => '1:1',
+					'2/3'    => '2:3',
+					'9/16'   => '9:16',
+					'custom' => esc_html__( 'Custom', 'device-mockups-for-elementor' ),
 				),
-				'default'     => '',
+				'default'              => '',
+				'selectors'            => array(
+					'{{WRAPPER}} .arts-device-mockup__screen' => 'aspect-ratio: {{VALUE}};',
+				),
+				// Custom itself prints nothing: the ratio comes from the control below.
+				'selectors_dictionary' => array( 'custom' => '' ),
+			)
+		);
+
+		$this->add_responsive_control(
+			'aspect_ratio_custom',
+			array(
+				'label'       => esc_html__( 'Custom ratio', 'device-mockups-for-elementor' ),
+				'type'        => Controls_Manager::TEXT,
+				'description' => esc_html__( 'Width and height, such as 1920/654, or one number, such as 1.6.', 'device-mockups-for-elementor' ),
+				'placeholder' => '16/10',
+				'ai'          => array( 'active' => false ),
 				'selectors'   => array(
 					'{{WRAPPER}} .arts-device-mockup__screen' => 'aspect-ratio: {{VALUE}};',
 				),
+				'condition'   => array( 'aspect_ratio' => 'custom' ),
 			)
 		);
 

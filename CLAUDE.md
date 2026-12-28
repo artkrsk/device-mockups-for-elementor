@@ -104,6 +104,8 @@ real source. Route via the Task/Agent tool:
   (`core/constants/MOCKUP_SKINS.ts`, one handler attach per skin) — change both together.
 - One CSS + one JS handle, both `arts-device-mockups`, declared via the widget's
   `get_style_depends()` / `get_script_depends()`.
+- Aspect ratio: `aspect_ratio` holds a listed ratio or `custom`; with `custom` the ratio is the text
+  of `aspect_ratio_custom` (`1920/654`, `1.6`), printed into the CSS as typed. Both are per device.
 - PHP ↔ JS contract is data attributes only, never settings: the partials emit
   `data-arts-device-mockup*` and the frontend TS reads nothing else.
 - `window.artsDeviceMockups` is the manager surface AJAX consumers call.
