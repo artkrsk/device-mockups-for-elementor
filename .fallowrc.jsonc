@@ -14,13 +14,13 @@
   "usedClassMembers": [
     // Elementor handler lifecycle, called by elementorModules.frontend.handlers.Base.
     { "extends": "ElementorBase", "members": ["onInit", "onDestroy"] },
-    // Interface dispatch from MockupInstance.syncVideo().
-    { "implements": "IVideoPlayer", "members": ["play", "pause"] },
+    // Interface dispatch from MockupInstance.
+    { "implements": "IVideoPlayer", "members": ["play", "pause", "preload"] },
     // Every destroy() is a teardown entry point: the players' via IVideoPlayer, and
     // MockupManager's on the window.artsDeviceMockups surface (index.ts) that AJAX consumers
     // call. MockupManager has no heritage clause, so this one is a plain name.
     "destroy"
   ],
-  "duplicates": { "minOccurrences": 3 },
+  "duplication": { "minOccurrences": 3 },
   "health": { "ignore": ["**/*.test.ts"] }
 }
