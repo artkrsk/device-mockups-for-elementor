@@ -84,6 +84,16 @@ class MockupWidget extends \Elementor\Widget_Base {
 	}
 
 	/**
+	 * Safari's Reader drops every block with "widget" in its class name, so the mockup leaves Elementor's
+	 * `.elementor-widget-container` out where Elementor's own widgets do.
+	 *
+	 * @return bool
+	 */
+	public function has_widget_inner_wrapper(): bool {
+		return ! \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_optimized_markup' );
+	}
+
+	/**
 	 * @return void
 	 */
 	protected function register_skins(): void {

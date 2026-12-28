@@ -45,11 +45,6 @@ if ( '' !== $media_fetchpriority ) {
 if ( $hosted_id > 0 && '' === $hosted_url ) {
 	$hosted_url = (string) wp_get_attachment_url( $hosted_id );
 }
-
-$hosted_mime = 'video/mp4';
-if ( $hosted_id > 0 && get_post_mime_type( $hosted_id ) ) {
-	$hosted_mime = get_post_mime_type( $hosted_id );
-}
 ?>
 <div class="arts-device-mockup__screen">
 	<?php if ( 'hosted' === $video_type && '' !== $hosted_url ) : ?>
@@ -61,13 +56,12 @@ if ( $hosted_id > 0 && get_post_mime_type( $hosted_id ) ) {
 		// load and are started by the script once in view: the autoplay attribute overrides preload="none".
 		$is_lcp        = 'high' === $media_fetchpriority;
 		$video_preload = $is_lcp ? 'metadata' : 'none';
+		// The address sits on the <video> itself: Safari's Reader drops a video that has it on a <source>.
 		?>
 		<?php if ( $is_lcp && '' !== $poster_url ) : ?>
 			<link rel="preload" as="image" href="<?php echo esc_url( $poster_url ); ?>" fetchpriority="high">
 		<?php endif; ?>
-		<video class="arts-device-mockup__media"<?php echo $poster_url ? ' poster="' . esc_url( $poster_url ) . '"' : ''; ?><?php echo $is_lcp ? ' autoplay' : ''; ?> muted loop playsinline preload="<?php echo esc_attr( $video_preload ); ?>">
-			<source src="<?php echo esc_url( $hosted_url ); ?>" type="<?php echo esc_attr( $hosted_mime ); ?>">
-		</video>
+		<video class="arts-device-mockup__media" src="<?php echo esc_url( $hosted_url ); ?>"<?php echo $poster_url ? ' poster="' . esc_url( $poster_url ) . '"' : ''; ?><?php echo $is_lcp ? ' autoplay' : ''; ?> muted loop playsinline preload="<?php echo esc_attr( $video_preload ); ?>"></video>
 	<?php elseif ( in_array( $video_type, array( 'youtube', 'vimeo' ), true ) && $poster_id > 0 ) : ?>
 		<?php
 		// External video: the JS handler layers the player over the poster, which stays as the server-rendered
