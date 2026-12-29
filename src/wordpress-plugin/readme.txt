@@ -5,7 +5,7 @@ Tags: elementor, mockup, device mockup, browser mockup, phone mockup
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0
 GitHub Plugin URI: https://github.com/artkrsk/device-mockups-for-elementor/
@@ -81,7 +81,7 @@ In the Elementor editor, look for "Device Mockup" under the "Arts" category.
 
 == Changelog ==
 
-= 1.3.0 =
+= 1.3.0 – December 29, 2026 =
 * added: The aspect ratio of a mockup can be 16:10 or any ratio you type in, on each device.
 * improved: With Elementor's Optimized Markup turned on, Safari's Reader can show the mockups of an article, with their videos and captions.
 * improved: With Elementor's Optimized Markup turned on, a mockup leaves out the extra inner wrapper, like Elementor's own Image and Heading. If your custom CSS targets `.elementor-widget-container` on a mockup, point it at the widget itself.
